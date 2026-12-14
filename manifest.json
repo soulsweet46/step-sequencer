@@ -1,0 +1,14 @@
+{
+    "package_name": "Step Sequencer",
+    "id": "com.example.step_sequencer",
+    "title": "Step Sequencer",
+    "version": "0.1.0",
+    "description": "A 16-step drum pattern sequencer: 8 lanes, per-step velocity and swing, written to your tracks as MIDI clips that LUNA plays in time.",
+    "categories": ["MIDI","Create"],
+    "sdk_version": "3.1.2",
+    "min_luna_version": "3.1.2",
+    "engines": ["luna"],
+    "html": "index.html",
+    "target": "editor",
+    "unload_on_close": true
+}

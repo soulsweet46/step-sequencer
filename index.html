@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Step Sequencer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #151515; --panel: #1e1e1e; --line: #2c2c2c; --text: #ddd; --dim: #888;
+      --accent: #F7C449; --cell: #2a2a2a; --cell-beat: #333; --now: rgba(255,255,255,0.14);
+      --cell-w: 26px; --cell-h: 24px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 12px -apple-system, "Segoe UI", Helvetica, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+    header label { display: flex; align-items: center; gap: 6px; color: var(--dim); }
+    header input[type=number] { width: 48px; }
+    input, select, button { font: inherit; color: var(--text); background: #2a2a2a; border: 1px solid #444; border-radius: 4px; padding: 3px 6px; }
+    button { cursor: pointer; }
+    button:hover:not(:disabled) { border-color: #777; }
+    button:disabled, select:disabled, input:disabled { opacity: 0.4; cursor: default; }
+    .seg { display: inline-flex; }
+    .seg button { border-radius: 0; }
+    .seg button:first-child { border-radius: 4px 0 0 4px; }
+    .seg button:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+    .seg button.on { background: var(--accent); color: #000; border-color: var(--accent); }
+    #swingValue { width: 32px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+    #status { margin-left: auto; color: var(--dim); max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #status.problem { color: #ff8a65; }
+    main { flex: 1; overflow: auto; padding: 8px 12px; }
+    .row { display: flex; align-items: center; gap: 8px; height: calc(var(--cell-h) + 6px); }
+    .lane-head { display: flex; align-items: center; gap: 4px; flex: none; width: 360px; }
+    .lane-head .play { width: 24px; padding: 3px 0; }
+    .lane-head .name { width: 92px; }
+    .lane-head .note { width: 118px; }
+    .lane-head .track { width: 112px; }
+    .steps { display: flex; gap: 3px; }
+    .cell { position: relative; width: var(--cell-w); height: var(--cell-h); background: var(--cell); border-radius: 3px; cursor: pointer; overflow: hidden; touch-action: none; }
+    .cell.beat { background: var(--cell-beat); }
+    .cell.gap { margin-left: 6px; }
+    .cell .fill { position: absolute; inset: 0; background: var(--accent); transform-origin: bottom; transform: scaleY(0); }
+    .cell.on .fill { opacity: 1; }
+    .cell.now::after { content: ''; position: absolute; inset: 0; background: var(--now); pointer-events: none; }
+    .ruler .cell { background: none; cursor: default; height: 14px; color: var(--dim); font-size: 10px; text-align: center; line-height: 14px; }
+    .ruler .cell.now { color: var(--accent); }
+    .ruler .cell.now::after { background: none; }
+    .hint { color: var(--dim); padding: 6px 0 0; }
+    .missing { color: #ff8a65; }
+  </style>
+</head>
+<body>
+  <header>
+    <label>Steps <input id="length" type="number" min="1" max="32" value="16"></label>
+    <label>Swing <input id="swing" type="range" min="50" max="75" step="1" value="50"><span id="swingValue">50%</span></label>
+    <span class="seg" title="Loop: one pattern, looped by LUNA's loop. Repeat: the pattern written several times.">
+      <button id="modeLoop">Loop</button><button id="modeRepeat">Repeat</button>
+    </span>
+    <label id="repeatsLabel">× <input id="repeats" type="number" min="1" max="64" value="4"></label>
+    <label>Bar <input id="startBar" type="number" min="1" value="1"></label>
+    <button id="toPlayhead" title="Move the pattern to the bar the playhead is in">At playhead</button>
+    <button id="setLoop" title="Set LUNA's loop to the pattern and turn looping on">Loop in LUNA</button>
+    <button id="clear" title="Turn every step off">Clear</button>
+    <div id="status">connecting...</div>
+  </header>
+  <main>
+    <div id="grid"></div>
+    <div class="hint">Click a step to turn it on, click again to turn it off. Drag up or down on a step to set its velocity. ▶ plays the lane's note on its track.</div>
+  </main>
+  <script src="vendor/luna.global.js"></script>
+  <script src="logic.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
